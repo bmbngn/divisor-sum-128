@@ -1,31 +1,20 @@
 from glob import*
-from math import gcd,isqrt,prod
-B=2,3,5,7,11,13,17,19,23,29,31,37
-def R(n):
- c=1
- while 1:
-  y=x=2;r=g=q=1
-  while g<2:
-   x=y
-   for _ in range(r):y=(y*y+c)%n
-   k=0
-   while k<r*(g<2):
-    s=y
-    for _ in range(99):y=(y*y+c)%n;q=q*(x-y)%n
-    g=gcd(q,n);k+=99
-   r*=2
-  if g==n:
-   g=1
-   while g<2:s=(s*s+c)%n;g=gcd(x-s,n)
-  if g<n:return g
-  c+=1
+from math import*;del pow
+B=range(2,38)
+def R(n,c=1):
+ y=x=2;r=g=q=1
+ while g<2:
+  x=y;k=r
+  for _ in[0]*r:y=(y*y+c)%n
+  while k*(g<2)>0:
+   for _ in[0]*32:y=(y*y+c)%n;q=q*(x-y)%n
+   g=gcd(q,n);k-=32
+  r*=2
+ if g==n:
+  while(g:=gcd(x-(y:=(y*y+c)%n),n))<2:0
+ return g if g<n else R(n,c+1)
 def F(n):
- if n in B:return[n]
  d=n-1;s=(d&-d).bit_length()-1;d>>=s
- for a in B:
-  if(x:=pow(a,d,n))not in(1,n-1)and all((x:=x*x%n)!=n-1 for _ in range(s-1)):break
- else:return[n]
- if(r:=isqrt(n))*r==n:return F(r)*2
- return F(d:=R(n))+F(n//d)
-f=glob('/input/*.in')[0];C={}
-open(f'/output/{f[7:-3]}.out','w').write('\n'.join(str(C.get(v)or C.setdefault(v,(lambda L:prod((p**(L.count(p)+1)-1)//(p-1)for p in set(L)))(F(int(v)))))for v in open(f).read().split()[1:])+'\n')
+ if all(a%n<1 or(x:=pow(a,d,n))in(1,n-1)or any((x:=x*x%n)==n-1 for _ in[0]*~-s)for a in B):return[n]
+ return F(r)*2 if(r:=isqrt(n))*r==n else F(d:=R(n))+F(n//d)
+open(f'/output/{(f:=glob("/input/*")[0])[7:-3]}.out','w').write('\n'.join((L:=F(int(v)))and str(prod((p**-~L.count(p)-1)//(p-1)for p in set(L)))for v in open(f).read().split()[1:]))
